@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjivani University</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #003366; /* Deep blue */
+            --secondary-color: #FFD700; /* Gold */
+            --accent-color: #E63946; /* Red accent */
+            --light-bg: #F8F9FA;
+            --dark-text: #333;
+            --light-text: #FFF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: #FFF;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-img {
+            height: 50px;
+            margin-right: 1rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 600px;
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), 
+                        url('sanjivani university.jpeg') no-repeat center center/cover;
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--light-text);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--light-text);
+            color: var(--primary-color);
+        }
+        
+        /* Page Content Styles */
+        .page {
+            padding: 5rem 0;
+            min-height: 60vh;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+        
+        .page-title h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--dark-text);
+        }
+        
+        /* About Page */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        /* Students Page */
+        .student-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #EEE;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        /* Faculty Page */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .faculty-card {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .faculty-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .faculty-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .faculty-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .faculty-info p:first-of-type {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Courses Page */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .course-card {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .course-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .course-info {
+            padding: 1.5rem;
+        }
+        
+        .course-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .course-info p {
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+        
+        .course-meta span {
+            color: var(--accent-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .about-img {
+                margin-bottom: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .student-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                height: 500px;
+            }
+            
+            .btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Page navigation */
+        #home-page, #about-page, #student-page, #faculty-page, #courses-page {
+            display: none;
+        }
+        
+        #home-page {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <img src="https://www.sanjivani.edu.in/images/SU%20LOGO.png" alt="Sanjivani University Logo - Circular emblem with SU initials in gold on blue background" height="70"/>
+                </div>
+                <div class="logo-text">
+                    <h1>Sanjivani University</h1>
+                    <p>Excellence in Education</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showPage('home-page')">Home</a></li>
+                    <li><a href="#" onclick="showPage('about-page')">About</a></li>
+                    <li><a href="#" onclick="showPage('student-page')">Students</a></li>
+                    <li><a href="#" onclick="showPage('faculty-page')">Faculty</a></li>
+                    <li><a href="#" onclick="showPage('courses-page')">Courses</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page-->
+    <section id="home-page">
+        <div class="hero">
+            <div class="hero-content">
+                <h2>Welcome to Sanjivani University</h2>
+                <p>A premier institution dedicated to academic excellence, innovation, and holistic development of students.</p>
+                <a href="#" class="btn" onclick="showPage('about-page')">Learn More</a>
+                <a href="#" class="btn btn-outline" onclick="showPage('courses-page')">View Courses</a>
+            </div>
+        </div>
+        
+        <div class="page">
+            <div class="container">
+                <div class="page-title">
+                    <h2>Why Choose Sanjivani University?</h2>
+                    <p>Discover the difference of an education that prepares you for the future while honoring timeless values.</p>
+                </div>
+                
+                <div class="student-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎓</div>
+                        <h3>Quality Education</h3>
+                        <p>Our curriculum is designed by industry experts to provide relevant and practical knowledge.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🏛️</div>
+                        <h3>Modern Facilities</h3>
+                        <p>State-of-the-art labs, libraries, and sports facilities to support all-round development.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌍</div>
+                        <h3>Global Exposure</h3>
+                        <p>International collaborations and exchange programs with universities worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about-page" class="page">
+        <div class="container">
+            <div class="page-title">
+                <h2>About Sanjivani University</h2>
+                <p>Established with a vision to provide high-quality education that transforms lives and communities.</p>
+            </div>
+           <div class="about-content">
+                <div class="about-img">
+                    <img src="https://www.eduska.com/assets/user_photo/252a2e4e520c4e0a4dc370ff77ad5b36.jpg" alt="Panoramic view of Sanjivani University campus showing modern academic buildings surrounded by green spaces and students walking between classes" />
+                </div>
+                <div class="about-text">
+                    <h3>Our History</h3>
+                    <p>Founded in 1982, Sanjivani University has grown from a small college to a multidisciplinary university with national recognition. Our journey has been marked by continuous innovation and commitment to academic excellence.</p>
+                    <h3>Our Mission</h3>
+                    <p>To nurture creative and critical thinkers who will contribute meaningfully to society through knowledge, skills, and values-based education.</p>
+                    <h3>Our Vision</h3>
+                    <p>To be recognized globally as a center of learning that bridges traditional knowledge with contemporary research and innovation.</p>
+                    <a href="#" class="btn" onclick="showPage('student-page')">Meet Our Students</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Page -->
+    <section id="student-page" class="page">
+        <div class="container">
+            <div class="page-title">
+                <h2>Student Life</h2>
+                <p>A vibrant campus experience that complements academic learning with personal growth opportunities.</p>
+            </div>
+            
+            <div class="student-features">
+                <div class="feature-card">
+                    <div class="feature-icon">🏠</div>
+                    <h3>Campus Living</h3>
+                    <p>Modern hostel facilities with 24/7 security, WiFi, and recreational spaces to create a home away from home.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3>Clubs & Societies</h3>
+                    <p>Over 50 student-run clubs from robotics to classical dance for exploring passions beyond the classroom.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏅</div>
+                    <h3>Sports & Fitness</h3>
+                    <p>World-class sports facilities with coaching for over 20 sports to keep students active and healthy.</p>
+                </div>
+            </div>
+            
+            <div class="page-title">
+                <h2>Student Achievements</h2>
+            </div>
+            
+            <div class="student-features">
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Academic Excellence</h3>
+                    <p>Our students have won 25 national awards for research and innovation in the past two years.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Global Recognition</h3>
+                    <p>150+ students selected for prestigious international exchange programs annually.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Placement Success</h3>
+                    <p>95% of our graduates secure employment or pursue higher studies within six months of graduation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Page -->
+    <section id="faculty-page" class="page">
+        <div class="container">
+            <div class="page-title">
+                <h2>Our Distinguished Faculty</h2>
+                <p>Learn from thought leaders, researchers, and industry experts passionate about teaching.</p>
+            </div>
+            
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <img src="https://placehold.co/600x400/003366/FFFFFF/?text=Prof.+Yogesh.+Modhe" alt="Portrait of Prof. Yogesh Modhe, Head of Department BCA & MCA" class="faculty-img" />
+                    <div class="faculty-info">
+                        <h3>Prof. Yogesh Modhe</h3>
+                        <p>Head of Department BCA & MCA</p>
+                        </div>
+                </div>
+                <div class="faculty-card">
+                    <img src="https://placehold.co/600x400/003366/FFFFFF/?text=Prof.+Shashank.+Nath" alt="Portrait of Prof. Shashank Nath, Department of Web Technologies" class="faculty-img" />
+                    <div class="faculty-info">
+                        <h3>Prof. Shashank Nath</h3>
+                        <p>Department of Web Technologies</p>
+                    </div>
+                </div>
+                <div class="faculty-card">
+                    <img src="https://placehold.co/600x400/003366/FFFFFF/?text=Prof.+Vikas.+Kumar" alt="Portrait of Prof. Vikas Kumar, Department of Machine Learning" class="faculty-img" />
+                    <div class="faculty-info">
+                        <h3>Prof. Vikas Kumar</h3>
+                        <p>Department of Machine Learning</p>
+                   </div>
+                </div>
+                <div class="faculty-card">
+                    <img src="https://placehold.co/600x400/003366/FFFFFF/?text=Prof.+Kunwar.+Ragavendra.+Singh" alt="Portrait of Prof. Kunwar Ragavendra Singh, Department of Advanced Data Structure and Algorithms" class="faculty-img" />
+                    <div class="faculty-info">
+                        <h3>Prof. Kunwar Ragavendra Singh</h3>
+                        <p>Department of Advanced Data Structure and Algorithms</p>
+                   </div>
+                </div>               
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Page -->
+    <section id="courses-page" class="page">
+        <div class="container">
+            <div class="page-title">
+                <h2>Our Academic Programs</h2>
+                <p>Comprehensive courses designed to meet the evolving needs of industries and society.</p>
+            </div>
+            
+            <div class="course-grid">
+                <div class="course-card">
+                    <img src="https://placehold.co/600x400/003366/FFFFFF/?text=Computer+Science" alt="Computer Science classroom with students working on laptops and interactive whiteboard displaying code" class="course-img" />
+                    <div class="course-info">
+                        <h3>B.Tech in Computer Science</h4>
+                        <p>4-year program focusing on software development, AI, and cybersecurity with industry-aligned curriculum.</p>
+                        <div class="course-meta">
+                            <span>Bachelor's Degree</span>
+                            <span>120 Credits</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <img src="https://placehold.co/600x400/003366/FFFFFF/?text=Business+MBA" alt="Business students discussing in modern classroom with charts and graphs on screens" class="course-img" />
+                    <div class="course-info">
+                        <h3>MBA in Business Analytics</h4>
+                        <p>2-year professional program combining business acumen with data science and decision-making skills.</p>
+                        <div class="course-meta">
+                            <span>Master's Degree</span>
+                            <span>60 Credits</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <img src="https://placehold.co/600x400/003366/FFFFFF/?text=Biotechnology" alt="Biotechnology laboratory with students in lab coats working with microscopes and test tubes" class="course-img" />
+                    <div class="course-info">
+                        <h3>MSc in Biotechnology</h4>
+                        <p>Research-intensive program exploring cutting-edge biotech applications in healthcare and agriculture.</p>
+                        <div class="course-meta">
+                            <span>Master's Degree</span>
+                            <span>75 Credits</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <img src="https://placehold.co/600x400/003366/FFFFFF/?text=Arts+and+HUm." alt="Literature students in library discussing books in a cozy study nook with sunlight streaming through windows" class="course-img" />
+                    <div class="course-info">
+                        <h3>BA in Liberal Arts</h4>
+                        <p>Interdisciplinary program blending humanities, social sciences, and creative arts with global perspectives.</p>
+                        <div class="course-meta">
+                            <span>Bachelor's Degree</span>
+                            <span>90 Credits</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <img src="https://placehold.co/600x400/003366/FFFFFF/?text=Engineering" alt="Engineering students working on large mechanical prototype in a workshop with tools and equipment" class="course-img" />
+                    <div class="course-info">
+                        <h3>B.E in Mechanical Engineering</h4>
+                        <p>Hands-on program emphasizing design, manufacturing, and automation for industry readiness.</p>
+                        <div class="course-meta">
+                            <span>Bachelor's Degree</span>
+                            <span>130 Credits</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <img src="https://placehold.co/600x400/003366/FFFFFF/?text=Pharmacy" alt="Pharmacy students in white coats working in modern lab with drug compounds and pharmaceutical equipment" class="course-img" />
+                    <div class="course-info">
+                        <h3>B.Pharm</h4>
+                        <p>Comprehensive pharmaceutical sciences program with strong industry partnerships for practical training.</p>
+                        <div class="course-meta">
+                            <span>Bachelor's Degree</span>
+                            <span>110 Credits</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>Sanjivani University is committed to providing transformative education that empowers students to excel in their careers and contribute to society.</p>
+                    <div class="social-links">
+                        <a href=" https://www.facebook.com/profile.php?id=61558570642598" aria-label="Facebook">FB</a>
+                        <a href=" https://whatsapp.com/channel/0029VapBKkC7DAWpk2BUxw0f" aria-label="Whatsapp">WA</a>
+                        <a href="https://www.linkedin.com/authwall?trk=bf&trkInfo=AQF4Q4_4EQnezgAAAZha49Nojn4iOmJDjbjASSTjUiL6VzKkAVvY0cibs2nS9jW4ukkJaD9BCvnD90t9I-ke-qLakvVz49dAIvThQdaEcBxL1QPwuwYdMJH6rthjG7wlvrf0WQQ=&original_referer=&sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fsanjivani-university%2Fposts%2F%3FfeedView%3Dall" aria-label="LinkedIn">LI</a>
+                        <a href="https://www.instagram.com/sanjivani.universityofficial/?igsh=MXhuZmxtbXJtYTcxYw%3D%3D#" aria-label="Instagram">IN</a>
+                        <a href="https://www.youtube.com/@SanjivaniUniversity" aria-label="YouTube">YT</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home-page')">Home</a></li>
+                        <li><a href="#" onclick="showPage('about-page')">About University</a></li>
+                        <li><a href="#" onclick="showPage('student-page')">Student Life</a></li>
+                        <li><a href="#" onclick="showPage('faculty-page')">Faculty</a></li>
+                        <li><a href="#" onclick="showPage('courses-page')">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <address>
+                        <p>Sanjivani University, Kopargaon, Near Shirdi, Ahilyanagar (Ahmednagar), 423601</p>
+                        <p>Phone:  +91 9130191301</p>
+                        <p>Email: info@sanjivaniuni.edu</p>
+                    </address>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Sanjivani University. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation function
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Smooth scroll to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Initialize home page
+        window.onload = function() {
+            showPage('home-page');
+        };
+    </script>
+</body>
+</html>
